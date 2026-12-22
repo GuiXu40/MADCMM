@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="DESCRIPTION META TAG">
+  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
+  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
+  <meta property="og:url" content="URL OF THE WEBSITE"/>
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/image/your_banner_image.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+
+  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
+  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>MADCMM</title>
+  <link rel="icon" type="image/x-icon" href="static/images/human.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <!-- <link rel="stylesheet" href="static/css/fontawesome.all.min.css"> -->
+  <link rel="stylesheet"  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="static/js/jquery-4.1.0.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <!-- <script defer src="static/js/fontawesome.all.min.js"></script> -->
+  <script src="https://kit.fontawesome.com/edbfd41333.js" crossorigin="anonymous"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+
+
+<style>
+.outer {
+  display: flex;
+  gap: 20px;                 /* 两列之间的水平间距 */
+  align-items: stretch;      /* 两列高度一致（如果需要） */
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+}
+  /* 每一列（左/右） */
+.col {
+  display: flex;
+  flex-direction: column;    /* 列内上下排列 */
+  gap: 12px;                 /* 列内图片间距 */
+  flex: 1 1 0;               /* 等比分配宽度，可根据需要改为固定宽度 */
+  min-width: 0;              /* 防止子元素溢出（重要） */
+}
+
+/* 每个图片容器（可用于加边框/阴影/比例控制） */
+.outer .item {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+/* 图片自适应、等比缩放并充满容器宽度 */
+.outer .item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45vh;         /* 可选：限制图片高度，避免过高；根据需求调整 */
+  object-fit: contain;      /* 保持纵横比并完整显示图像 */
+}
+
+/* 图片自适应、等比缩放并充满容器宽度 */
+.outer .item video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45vh;         /* 可选：限制图片高度，避免过高；根据需求调整 */
+  object-fit: contain;      /* 保持纵横比并完整显示图像 */
+}
+/* 响应式：在窄屏下把两列改为垂直堆叠 */
+@media (max-width: 900px) {
+  .outer {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"> Motion-Aware Direct Cross-Modal Matching for Text-to-3D Human Motion Generation
+              </h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block" id="paper-title">
+                <a href="#paper-title" target="_blank">Anonymous </a><sup>*</sup></span>
+                  </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- Arxiv PDF link -->
+                      <!-- <span class="link-block">
+                        <a href="#paper-title" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span> -->
+
+                    <!-- Supplementary PDF link -->
+                    <span class="link-block">
+                      <a href="./MADCMM_appdix.pdf" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Supplementary</span>
+                    </a>
+                  </span>
+
+                  <!-- Github link -->
+                  <!-- <span class="link-block">
+                    <a href="#paper-title" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                ArXiv abstract Link -->
+                <!-- <span class="link-block">
+                  <a href="#paper-title" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser video-->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <!-- <div class="outer ">
+          <div class="item"><img src="static/images/home.png" alt=""></div>
+          <div class="item"><img src="static/images/home.png" alt=""></div>
+        </div> -->
+        <img src="static/images/home.png" alt="">
+        <div class="content has-text-justified">
+          <p>
+           Noise-based initialization <i>vs.</i> Motion-Aware Direct Cross-Modal Matching (MADCMM). <i>Top:</i> Conventional text-to-motion generation initializes the transport process from an uninformative noise prior and uses text only as a conditioning signal to guide motion generation. <i>Bottom:</i> MADCMM constructs a motion-aware source distribution from textual features, enabling direct cross-modal transport toward the target motion distribution and facilitating more effective semantic alignment.
+
+          </p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser video -->
+<br>
+<!-- Paper abstract -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+          Text-driven human motion generation aims to synthesize diverse and high-quality motion sequences from natural language descriptions. 
+Recently, Flow Matching (FM)-based methods typically transport a noise prior toward the motion distribution to generate text-conditioned motions. However, the noise prior inherently lacks textual semantics, with text information introduced only through external conditioning, limiting semantic guidance during distribution transport and weakening text-motion semantic consistency. Additionally, existing Optimal Transport (OT) based methods aim to straighten transport trajectories through batch-wise coupling estimation, which may introduce coupling biases due to limited batch coverage while incurring extra computational overhead.
+To address these limitations, we propose Motion-Aware Direct Cross-Modal Matching (MADCMM) for Text-to-3D Human Motion Generation in the FM framework. 
+Specifically, we introduce Motion-Aware Semantic Mapping (MASM) to transform textual features into a motion-aware source distribution, incorporating textual semantics into the source distribution before transport and reducing the cross-modal gap for direct text-to-motion alignment.
+Furthermore, we introduce a jointly optimized OT kernel that integrates Gibbs-kernel weighting into the FM objective to learn globally coherent transport correspondences without batch-wise coupling estimation, reducing minibatch bias and computational overhead.
+Together, these designs enable more direct distribution alignment and straighter transport trajectories under a unified end-to-end framework.
+Experimental comparisons show that MADCMM achieves superior performance over leading baselines, validating its advantages in motion quality.
+        </div>
+
+
+        <h2 class="title is-3">Overview</h2>
+        <div class="">
+          <img src="static/images/overview.png" alt="">
+          <!-- <div class="content has-text-centered">
+The overview of the proposed method. <br>
+An <b>affine mapping</b> is employed to transform text embeddings into a space with the same shape as motion embeddings. Then, an FM framework is applied to transport the source distribution to the target distribution. Within FM, the <b>OT kernel</b> is introduced to weight closer sample pairs, enhancing the alignment between the two distributions. A transformer-based model is utilized to predict the target correspondence. 
+<br>During sampling, the predicted vector field guides the generation of motion embeddings, subsequently decoded into human motion sequences for the input text.
+          </div> -->
+        <div class="content has-text-justified">
+          <p>
+           The overview of the proposed method. 
+           A motion-aware semantic mapping for source distribution construction is employed to transform text embeddings into a space with the same shape as motion embeddings. 
+           Then, an FM framework is applied to transport the source distribution to the target distribution. Within FM, the OT kernel is introduced to weight closer sample pairs, enhancing the alignment between the two distributions. 
+           A MMDit-based model is utilized to predict the target correspondence. 
+    During sampling, the predicted vector field
+ guides the generation of motion embeddings, subsequently decoded into human motion sequences for the input text.          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">🥳 Visualizations</h2>
+      <!-- <div is-centered has-text-centered column is-10>
+        <h5 class="title is-3 has-text-centered">Results on HumanML3D</h5>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+<!-- -->
+<section class="section content-section">
+    <div class="container is-max-desktop">
+      <!-- <h2 class="title is-3">Visualizations-</h2> -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-10">
+          <h5 class="title is-4">
+            Distribution Transformation Process
+          </h5>
+          <div class="outer ">
+            <div class="item">
+              <img src="static/videos/Dis_flow/fm_progress.gif" alt="" loop="infinite" class="gif-loop">
+            </div>
+            <div class="item">
+              <img src="static/videos/Dis_flow/fm_ot_progress.gif" alt="" loop="infinite" class="gif-loop">
+            </div>
+          </div>
+          <div class="content has-text-justified">
+            <p>
+            <b>Left: MADCMM w.o. OT kernel; Right: MADCMM w. OT kernel.</b>
+We compare the dynamic evolution of distributions with and without OT kernel. Incorporating OT kernel leads to a noticeably smoother transformation: source samples progressively move toward and better align with their nearest target samples, resulting in a more coherent and structurally consistent distribution evolution. 
+            </p>
+          </div>
+
+
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-10">
+          <!-- <h2 class="title is-3">🥳 Results on HumanML3D</h2> -->
+          <h4 class="title is-4">
+            Diversity Text-to-Motion
+          </h4>
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-1" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Div/01/sample00_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Div/01/sample00_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-2" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample03_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample03_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-3" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample04_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample04_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-4" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample05_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample05_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-5" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample06_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample06_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-6" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample07_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample07_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m-7" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/01/sample08_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/01/sample08_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+            <h5 class="title is-5">
+                A person runs first, then walks, and finally jumps.
+            </h5>
+        </div>
+      </div>
+
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-10">
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-1" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Div/02/sample02_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Div/02/sample02_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-2" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample03_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample03_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-3" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample04_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample04_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-4" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample05_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample05_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-5" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample06_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample06_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-6" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample07_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample07_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m2-7" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/02/sample08_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/02/sample08_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+            <h5 class="title is-5">
+                A person jogs in place,stretches their arms,and finally walks away.
+            </h5>
+        </div>
+      </div>
+
+
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-10">
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-1" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Div/03/sample00_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Div/03/sample00_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-2" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample01_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample01_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-3" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample02_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample02_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-4" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample03_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample03_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-5" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample04_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample04_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-6" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample05_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample05_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="divt-m3-7" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Div/03/sample06_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Div/03/sample06_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+            <h5 class="title is-5">
+                A person walks in a circle,claps their hands,jumps,and then walks away.
+            </h5>
+        </div>
+      </div>
+
+
+          <!-- <h2 class="title is-3">🥳 Results on HumanML3D</h2> -->
+          <h5 class="title is-4">
+            Text-to-Motion without Diversity Sampling Process
+          </h5>
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-1" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample00_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample00_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person is running down then stopped.
+              </h5>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-0" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample07_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample07_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                The person is walking forward.
+              </h5>
+            </div>
+
+<!-- 
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-3" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample05_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample05_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person stands still and lifts left hand to face and mouth area.
+              </h5>
+            </div> -->
+
+
+
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-4" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample01_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample01_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person is raising their right foot in all directions as if trying to balance.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-5" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample09_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample09_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                The person is walking around the bend to the left.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-6" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample10_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample10_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person takes small steps while holding something in both of their arms angled down towards the ground.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-7" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample11_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample11_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person standing with both arms out moves something.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-8" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample13_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample13_rep00.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person raises their arms high above their head.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-9" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample14_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample14_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person walks forward slowly, their arms swinging slightly, then they turn around.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-10" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample15_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample15_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                The person is playing the violin with his left hand.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-11" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample17_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample17_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person walks forward in a half circle, then sits down, then stands up.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-12" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample23_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample23_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A man stands still while slightly swinging his arms back and forth.
+              </h5>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="Det-13" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Det/sample27_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Det/sample27_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+              <h5 class="title is-5">
+                A person walks straight backwards.
+              </h5>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-10">
+          <!-- <h2 class="title is-3">🥳 Results on HumanML3D</h2> -->
+          <h4 class="title is-4">
+            Unconditional Human Motion Generation
+          </h4>
+          <div id="results-carousel" class="carousel results-carousel">
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-1" class="bal-container">
+                  <div class="bal-after">
+                    <div class="video-wrapper">
+                      <video muted autoplay="autoplay" loop="loop" class="video-content">
+                        <source src="static/videos/Uncond/sample00_rep00_skeleton.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <div class="video-wrapper">
+                        <video muted autoplay="autoplay" loop="loop" class="video-content" >
+                          <source src="static/videos/Uncond/sample00_rep00_mesh.mp4" type="video/mp4">
+                        </video>
+                      </div>
+
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-2" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample02_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample02_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-3" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample09_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample09_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-4" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample05_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample05_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-5" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample12_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample12_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-6" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample04_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample04_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="item">
+              <div class="bal-block">
+                <div id="un-m-7" class="bal-container">
+                  <div class="bal-after">
+                    <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                      <source src="static/videos/Uncond/sample14_rep00_skeleton.mp4" type="video/mp4">
+                    </video>
+                  </div>
+      
+                  <div class="bal-before">
+                    <div class="bal-before-inset">
+                      <video muted autoplay="autoplay" loop="loop" height="100%" class="video-content">
+                        <source src="static/videos/Uncond/sample14_rep00_mesh.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+      
+                  <div class="bal-handle">
+                    <span class="handle-left-arrow"></span>
+                    <span class="handle-right-arrow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</section>
+
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Note</h2>
+      <pre><code>The entire index page has no external links for tasks or personal information.</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <!-- <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+  </body>
+
+
+  <script>
+    new BeforeAfter({id: '#divt-m-1'})
+    new BeforeAfter({id: '#divt-m-2'})
+    new BeforeAfter({id: '#divt-m-3'})
+    new BeforeAfter({id: '#divt-m-4'})
+    new BeforeAfter({id: '#divt-m-5'})
+    new BeforeAfter({id: '#divt-m-6'})
+    new BeforeAfter({id: '#divt-m-7'})
+
+
+
+    new BeforeAfter({id: '#divt-m2-1'})
+    new BeforeAfter({id: '#divt-m2-2'})
+    new BeforeAfter({id: '#divt-m2-3'})
+    new BeforeAfter({id: '#divt-m2-4'})
+    new BeforeAfter({id: '#divt-m2-5'})
+    new BeforeAfter({id: '#divt-m2-6'})
+    new BeforeAfter({id: '#divt-m2-7'})
+
+    new BeforeAfter({id: '#divt-m3-1'})
+    new BeforeAfter({id: '#divt-m3-2'})
+    new BeforeAfter({id: '#divt-m3-3'})
+    new BeforeAfter({id: '#divt-m3-4'})
+    new BeforeAfter({id: '#divt-m3-5'})
+    new BeforeAfter({id: '#divt-m3-6'})
+    new BeforeAfter({id: '#divt-m3-7'})
+
+    new BeforeAfter({id: '#Det-0'});
+
+    new BeforeAfter({id: '#Det-1'});
+    // new BeforeAfter({id: '#Det-2'});
+    // new BeforeAfter({id: '#Det-3'});
+    new BeforeAfter({id: '#Det-4'});
+    new BeforeAfter({id: '#Det-5'});
+    new BeforeAfter({id: '#Det-6'});
+    new BeforeAfter({id: '#Det-7'});
+    new BeforeAfter({id: '#Det-8'});
+    new BeforeAfter({id: '#Det-9'});
+    new BeforeAfter({id: '#Det-10'});
+    new BeforeAfter({id: '#Det-11'});
+    new BeforeAfter({id: '#Det-12'});
+    new BeforeAfter({id: '#Det-13'});
+    
+    new BeforeAfter({id: '#un-m-1'})
+    new BeforeAfter({id: '#un-m-2'})
+    new BeforeAfter({id: '#un-m-3'})
+    new BeforeAfter({id: '#un-m-4'})
+    new BeforeAfter({id: '#un-m-5'})
+    new BeforeAfter({id: '#un-m-6'})
+    new BeforeAfter({id: '#un-m-7'})
+
+    $(document).ready(function() {
+        $("img.gif-loop").each(function() {
+            var $img = $(this);
+            var src = $img.attr("src");
+
+            function restartGif() {
+                $img.attr("src", "");      // 清空 src
+                setTimeout(function() {    
+                    $img.attr("src", src); // 重新加载 GIF
+                }, 20);
+            }
+
+            // 每 2 秒循环一次（你可以改）
+            setInterval(restartGif, 10000);
+        });
+    });
+  </script>
+  
+  </html>

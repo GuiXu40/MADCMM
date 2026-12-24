@@ -34,7 +34,9 @@
   <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <!-- <link rel="stylesheet" href="static/css/fontawesome.all.min.css"> -->
   <link rel="stylesheet"  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/katex.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/katex.min.js"></script>
 
   <script src="static/js/jquery-4.1.0.min.js"></script>
   <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
@@ -99,6 +101,15 @@
   }
 }
 
+/* Supplementary PDF viewer：宽度为浏览器的 80%，水平居中 */
+#supplementary-pdf iframe {
+  display: block;
+  width: 80%;
+  height: 90vh;
+  margin: 0 auto;
+  border: none;
+}
+
 
 </style>
 </head>
@@ -133,7 +144,7 @@
 
                     <!-- Supplementary PDF link -->
                     <span class="link-block">
-                      <a href="./MADCMM_appdix.pdf" target="_blank"
+                      <a href="#supplementary-pdf"
                       class="external-link button is-normal is-rounded is-dark">
                       <span class="icon">
                         <i class="fas fa-file-pdf"></i>
@@ -1445,6 +1456,68 @@ We compare the dynamic evolution of distributions with and without OT kernel. In
 
 
 
+<!-- Datasets and Metrics -->
+<section class="section hero" id="datasets-and-metrics">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Datasets and Metrics</h2>
+        <div class="content has-text-justified">
+          <h4 class="title is-5">Datasets</h4>
+          <p>
+            <b>HumanML3D</b> [1] is a recently introduced dataset that augments traditional motion capture data with rich and diverse textual annotations. It comprises 14,616 motion sequences paired with a total of 44,970 natural language descriptions. Each motion is annotated with three semantically diverse textual captions. Moreover, the dataset adopts a comprehensive representation format that includes root velocities, joint positions, joint velocities, joint rotations, and binary foot contact labels. The motion data span a wide range of human activities, including daily routines, athletic movements, acrobatics, and performing arts.
+          </p>
+          <p>
+            <b>KIT Motion-Language</b> [2] consists of 3,911 motion sequences and 6,353 natural language annotations. The motion data are collected using an optical marker-based motion capture system, and each sequence is described with one or more sentence-level captions. The dataset focuses on general human actions and provides a valuable resource for studying the alignment between motion and language.
+          </p>
+
+          <h4 class="title is-5">Metrics</h4>
+          <ol>
+            <li>
+              <b>R-Precision.</b>
+              R-Precision evaluates the alignment between generated motions and their corresponding textual descriptions. Specifically, we compute the Euclidean distance between each generated motion feature and the text features in a candidate pool, which consists of the ground-truth description and 31 randomly sampled mismatched descriptions from the test set. The rank of the correct description is used to calculate precision at rank <span class="math">R</span>.
+            </li>
+            <li>
+              <b>Fréchet Inception Distance (FID).</b>
+              FID measures the distributional similarity between the generated motions and the ground-truth motion data in the feature space of a pretrained action classifier. It is defined as:
+              <div class="math math-display">\mathrm{FID} = ||\mu_{\mathrm{gen}} - \mu_{\mathrm{gt}}||^{2} + \mathrm{Tr}(\Sigma_{\mathrm{gen}} + \Sigma_{\mathrm{gt}} - 2(\Sigma_{\mathrm{gen}} \Sigma_{\mathrm{gt}})^{1/2}),</div>
+              where <span class="math">\mu</span> and <span class="math">\Sigma</span> represent the mean and covariance matrix of the perceptual features extracted from the pretrained model. <span class="math">\mathrm{Tr}(\cdot)</span> denotes the trace of a matrix.
+            </li>
+            <li>
+              <b>Multimodal Distance.</b>
+              This metric evaluates the semantic accuracy of generated motions by calculating the average Euclidean distance between the motion feature of each generated sequence and the text feature of its corresponding ground-truth description. Lower values indicate better semantic alignment.
+            </li>
+            <li>
+              <b>Diversity.</b>
+              Diversity measures the variation among all generated motions, regardless of text prompts. It is defined as the average pairwise Euclidean distance between randomly sampled motion feature vectors:
+              <div class="math math-display">\text{Diversity} = \frac{1}{S_d}\sum_{i=1}^{S_d} || {e}_i - {e}_i' ||^2,</div>
+              where <span class="math">{{e}_1, ..., {e}_{S_d}}</span> and <span class="math">{{e}_1', ..., {e}_{S_d}'}</span> are features of randomly sampled motion pairs from the full generated set, and <span class="math">S_d</span> is the number of such sampled pairs.
+            </li>
+            <li>
+              <b>Multimodality.</b>
+              Multimodality quantifies the diversity of motions generated from the <em>same</em> textual description, reflecting the model's ability to produce multiple valid outputs for a single input. It is computed as:
+              <div class="math math-display">\text{Multimodality} = \frac{1}{D_a \times S_l} \sum_{d=1}^{D_a} \sum_{i=1}^{S_l} || {e}_{d,i} - {e}_{d,i}' ||^2,</div>
+              where <span class="math">D_a</span> is the number of action categories, <span class="math">S_l = 20</span> is the number of motion samples per category, and <span class="math">{{e}_{c,1}, ..., {e}_{d,S_l}}</span> and <span class="math">{{e}_{d,1}', ..., {e}_{d,S_l}'}</span> are features of two independently sampled sets of motions generated from the same text prompt in category <span class="math">d</span>.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Datasets and Metrics -->
+
+
+
+<!-- Supplementary PDF viewer -->
+<section class="section" id="supplementary-pdf">
+  <h2 class="title is-3 has-text-centered">Supplementary Material</h2>
+  <iframe src="./MADCMM_appdix.pdf" title="Supplementary PDF"></iframe>
+</section>
+<!-- End Supplementary PDF viewer -->
+
+
+
 <!--BibTex citation -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
@@ -1453,6 +1526,19 @@ We compare the dynamic evolution of distributions with and without OT kernel. In
     </div>
 </section>
 <!--End BibTex citation -->
+
+
+<!--References -->
+  <section class="section" id="References">
+    <div class="container is-max-desktop content">
+      <h2 class="title">References</h2>
+      <ol>
+        <li>Chuan Guo, Shihao Zou, Xinxin Zuo, Sen Wang, Wei Ji, Xingyu Li, and Li Cheng. Generating Diverse and Natural 3D Human Motions from Text. In CVPR, 2022.</li>
+        <li>Matthias Plappert, Christian Mandery, and Tamim Asfour. The KIT Motion-Language Dataset. Big Data, 2016.</li>
+      </ol>
+    </div>
+  </section>
+<!--End References -->
 
 
   <!-- <footer class="footer">
@@ -1542,6 +1628,17 @@ We compare the dynamic evolution of distributions with and without OT kernel. In
 
             // 每 2 秒循环一次（你可以改）
             setInterval(restartGif, 10000);
+        });
+    });
+
+    // 渲染 KaTeX 公式（依赖 head 中 defer 加载的 katex.min.js）
+    window.addEventListener("DOMContentLoaded", function() {
+        if (typeof katex === "undefined") return;
+        document.querySelectorAll(".math").forEach(function(el) {
+            katex.render(el.textContent, el, {
+                displayMode: el.classList.contains("math-display"),
+                throwOnError: false
+            });
         });
     });
   </script>
